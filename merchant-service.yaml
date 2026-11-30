@@ -2975,6 +2975,16 @@ components:
           description: "Language code (e.g., FR, ES, JA, DE) to use for product sync.\
             \ When set, product queries fetch translated content in the specified\
             \ language. If null or empty, products sync in the shop's default language."
+        variant_name_rules:
+          type: array
+          description: "Rules that rename a product's variant option names during\
+            \ catalog sync (for example \"Shoe size\" to \"Size\"). The offer's variant\
+            \ name and the SKUs' variant values are renamed together, so they stay\
+            \ in step. A product is skipped when the rename would leave two of its\
+            \ options with the same name. If null or empty, there are no rules and\
+            \ option names are left as they are."
+          items:
+            $ref: '#/components/schemas/VariantNameRule'
       description: Configurations for the merchants catalog behaviors.
     Conditions:
       type: object
@@ -4406,6 +4416,35 @@ components:
           type: integer
           format: int32
       description: Policies for syncing this merchants catalog.
+    VariantNameRule:
+      type: object
+      properties:
+        match:
+          type: string
+          description: "How `value` is compared with the option name: `contains` (the\
+            \ option name includes `value`) or `equals` (the option name is `value`).\
+            \ Both ignore case and surrounding whitespace. Written in lowercase; either\
+            \ case is accepted when read. An unrecognised value is read as no match,\
+            \ so the rule never applies."
+          enum:
+          - contains
+          - equals
+          - contains
+          - equals
+        value:
+          type: string
+          description: "The text to look for in the option name. Ignores case and\
+            \ surrounding whitespace. A blank value never matches. When this rule\
+            \ matches, the offer's variant name and the SKUs' variant values are renamed\
+            \ together."
+        rename_to:
+          type: string
+          description: The option name to use instead. The offer's variant name and
+            the SKUs' variant values are renamed together. A product is skipped when
+            this would leave two of its options with the same name.
+      description: Renames a variant option name when it matches. The offer's variant
+        name and the SKUs' variant values are renamed together. A product is skipped
+        when the rename would leave two options with the same name.
     WeightThreshold:
       type: object
       properties:
