@@ -1846,7 +1846,7 @@ paths:
         description: "Number of results per page. Values below 1 are treated as 1.\
           \ Violet reduces larger values only where noted below. Elsewhere the value\
           \ is sent on as given and the platform may apply its own limit. Caps: Shopify\
-          \ and BigCommerce 250, WooCommerce 100, Shoptet 50."
+          \ and BigCommerce 250, WooCommerce 100, Shoptet and Magento 50."
         schema:
           type: integer
           format: int32
@@ -7637,8 +7637,8 @@ components:
           description: "Number of results per page. Values below 1 are treated as\
             \ 1. Violet reduces larger values only where noted below. Elsewhere the\
             \ value is sent on as given and the platform may apply its own limit.\
-            \ Caps: Shopify and BigCommerce 250, WooCommerce 100, Shoptet 50. Defaults\
-            \ to 20."
+            \ Caps: Shopify and BigCommerce 250, WooCommerce 100, Shoptet and Magento\
+            \ 50. Defaults to 20."
           format: int32
           example: 50
         financial_status:
